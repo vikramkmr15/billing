@@ -1,0 +1,889 @@
+/* ── Google Font ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0d0f1a;
+  --surface: #13162a;
+  --card: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --accent: #6c63ff;
+  --accent2: #00d4aa;
+  --accent-glow: rgba(108, 99, 255, 0.25);
+  --text: #e8eaf6;
+  --text-muted: #8895b3;
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-border: rgba(255, 255, 255, 0.12);
+  --input-focus: rgba(108, 99, 255, 0.5);
+  --danger: #ff4d6d;
+  --success: #00d4aa;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Background Gradient Bubbles ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(108, 99, 255, 0.15), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -200px;
+  right: -200px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 212, 170, 0.1), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Header ── */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13, 15, 26, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--card-border);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-logo {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.header-text h1 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: linear-gradient(90deg, #fff, var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-text p {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #8b7fff);
+  color: #fff;
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--accent-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--accent2), #00b894);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+  padding: 14px 32px;
+  font-size: 15px;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 212, 170, 0.4);
+}
+
+.btn-success:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  padding: 9px 14px;
+  font-size: 16px;
+}
+
+/* ── Main Container ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 0;
+  backdrop-filter: blur(10px);
+  margin-bottom: 20px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.card:hover {
+  border-color: rgba(108, 99, 255, 0.3);
+}
+
+.card-header {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.card-header .card-icon {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.card-header h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.card-body {
+  padding: 22px;
+}
+
+/* ── Company Display Banner ── */
+.company-banner {
+  background: linear-gradient(135deg, rgba(108, 99, 255, 0.15), rgba(0, 212, 170, 0.1));
+  border: 1px solid rgba(108, 99, 255, 0.3);
+  border-radius: var(--radius);
+  padding: 18px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.company-banner-left h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #fff, var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.company-banner-left p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.company-badge {
+  background: rgba(108, 99, 255, 0.2);
+  border: 1px solid rgba(108, 99, 255, 0.4);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #a89fff;
+}
+
+/* ── Form Grid ── */
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.form-grid-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.form-grid-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.form-grid-4 {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--input-focus);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.form-group select option {
+  background: #1a1d2e;
+}
+
+/* ── GST Rate Row ── */
+.gst-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gst-rate-select {
+  padding: 6px 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+
+.gst-rate-select:focus {
+  border-color: var(--accent);
+}
+
+/* ── Items Table ── */
+.items-table-wrap {
+  overflow-x: auto;
+}
+
+table.items-form-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+table.items-form-table thead th {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  text-align: center;
+}
+
+table.items-form-table thead th:nth-child(2) {
+  text-align: left;
+}
+
+table.items-form-table tbody tr {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-sm);
+  transition: background 0.15s;
+}
+
+table.items-form-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+table.items-form-table td {
+  padding: 6px 4px;
+  vertical-align: middle;
+}
+
+table.items-form-table td.sno {
+  text-align: center;
+  width: 36px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+table.items-form-table td.item-amount {
+  text-align: right;
+  font-weight: 600;
+  color: var(--accent2);
+  padding-right: 8px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+table.items-form-table td.row-actions {
+  width: 40px;
+  text-align: center;
+}
+
+table.items-form-table input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  outline: none;
+}
+
+table.items-form-table input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--input-focus);
+}
+
+.btn-remove-row {
+  background: rgba(255, 77, 109, 0.15);
+  border: 1px solid rgba(255, 77, 109, 0.3);
+  border-radius: 6px;
+  color: var(--danger);
+  padding: 5px 9px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+
+.btn-remove-row:hover {
+  background: rgba(255, 77, 109, 0.3);
+}
+
+/* ── Totals Panel ── */
+.totals-panel {
+  background: linear-gradient(135deg, rgba(108, 99, 255, 0.08), rgba(0, 212, 170, 0.06));
+  border: 1px solid rgba(108, 99, 255, 0.2);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-width: 300px;
+}
+
+.totals-panel .total-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+}
+
+.totals-panel .total-line:last-child {
+  border-bottom: none;
+}
+
+.totals-panel .total-line .t-label {
+  color: var(--text-muted);
+}
+
+.totals-panel .total-line .t-value {
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+}
+
+.totals-panel .total-line.grand {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 2px solid rgba(108, 99, 255, 0.4);
+  font-size: 16px;
+}
+
+.totals-panel .total-line.grand .t-label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.totals-panel .total-line.grand .t-value {
+  color: var(--accent2);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.amount-words-display {
+  margin-top: 14px;
+  padding: 12px;
+  background: rgba(0, 212, 170, 0.08);
+  border: 1px solid rgba(0, 212, 170, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--accent2);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ── Items + Totals Layout ── */
+.items-and-totals {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.items-table-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.totals-area {
+  flex-shrink: 0;
+  width: 300px;
+}
+
+/* ── Action Bar ── */
+.action-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 0 8px;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: var(--card-border);
+  margin: 6px 0 16px;
+}
+
+/* ── Settings Modal ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  background: #181c2e;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Responsive – Tablet (≤900px) ── */
+@media (max-width: 900px) {
+  .form-grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .items-and-totals {
+    flex-direction: column;
+  }
+
+  .totals-area {
+    width: 100%;
+  }
+}
+
+/* ── Responsive – Mobile (≤640px) ── */
+@media (max-width: 640px) {
+
+  /* Header: stack brand + actions vertically */
+  .app-header {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .header-brand {
+    flex: 1;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .header-actions .btn {
+    flex: 1;
+    justify-content: center;
+    min-height: 42px;
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  .header-actions .company-badge {
+    display: none;
+  }
+
+  /* hide GSTIN on mobile */
+  .header-text h1 {
+    font-size: 15px;
+  }
+
+  .header-text p {
+    font-size: 10px;
+  }
+
+  .header-logo {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  /* Container */
+  .container {
+    padding: 14px 12px;
+  }
+
+  /* Company banner: collapse to one column */
+  .company-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px 16px;
+  }
+
+  .company-banner-left h2 {
+    font-size: 18px;
+  }
+
+  /* Card header: wrap when many items */
+  .card-header {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .card-header h2 {
+    font-size: 13px;
+  }
+
+  /* Card body */
+  .card-body {
+    padding: 14px;
+  }
+
+  /* All form grids → single column */
+  .form-grid-2,
+  .form-grid-3,
+  .form-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Larger tap targets for inputs */
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px 13px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+
+  .form-group textarea {
+    min-height: 80px;
+  }
+
+  /* GST rate row: wrap */
+  .card-header .gst-row {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .gst-rate-select {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+
+  /* Items table: horizontal scroll with min widths */
+  .items-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table.items-form-table {
+    min-width: 580px;
+  }
+
+  table.items-form-table input {
+    min-height: 40px;
+  }
+
+  /* Totals panel: full width */
+  .totals-area {
+    width: 100%;
+  }
+
+  .totals-panel {
+    min-width: unset;
+    padding: 16px;
+  }
+
+  .totals-panel .total-line {
+    font-size: 13px;
+  }
+
+  .totals-panel .total-line.grand .t-value {
+    font-size: 16px;
+  }
+
+  /* Action bar: full width, stacked */
+  .action-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px 0 8px;
+  }
+
+  .action-bar .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+    font-size: 14px;
+  }
+
+  .action-bar .btn-success {
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+
+  /* Modal: full screen on mobile */
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal {
+    max-width: 100%;
+    max-height: 95vh;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .modal-header {
+    padding: 16px;
+  }
+
+  .modal-footer {
+    padding: 14px 16px;
+  }
+
+  .modal-footer .btn {
+    flex: 1;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  /* CSV Database card header: stack */
+  .card-header>div[style*="margin-left:auto"] {
+    width: 100%;
+    margin-left: 0 !important;
+    flex-wrap: wrap;
+  }
+
+  /* Customer quick-fill: stack */
+  #customer-select {
+    min-width: 100%;
+  }
+
+  /* Buttons inside card headers */
+  .card-header .btn {
+    min-height: 40px;
+    font-size: 12px;
+  }
+
+  /* Remove row button: larger */
+  .btn-remove-row {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+/* ── Responsive – Small Mobile (≤380px) ── */
+@media (max-width: 380px) {
+  .header-text h1 {
+    font-size: 13px;
+  }
+
+  .card-body {
+    padding: 10px;
+  }
+
+  .totals-panel {
+    padding: 12px;
+  }
+}
+
+/* ── Print (suppress form UI) ── */
+@media print {
+  body {
+    display: none;
+  }
+}

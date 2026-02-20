@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <title>NITISH TRADERS – GST Billing</title>
+  <meta name="description" content="GST Tax Invoice Billing Software for NITISH TRADERS">
+  <!-- Mobile Web App -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NT Billing">
+  <meta name="theme-color" content="#0d0f1a">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ─── App Header ─────────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="header-logo">N</div>
+      <div class="header-text">
+        <h1>GST Billing Software</h1>
+        <p>Tax Invoice Generator – <span id="display-company-name">NITISH TRADERS</span></p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="company-badge" id="display-company-gstin">10IMMPK5000A1ZT</span>
+      <button class="btn btn-secondary btn-icon" id="btn-settings" title="Company Settings">⚙️ Settings</button>
+      <button class="btn btn-success" id="btn-generate">🖨️ Generate Invoice</button>
+    </div>
+  </header>
+
+  <!-- ─── Main Content ────────────────────────────────────────────────────── -->
+  <main class="container">
+
+    <!-- Company Banner -->
+    <div class="company-banner">
+      <div class="company-banner-left">
+        <h2 id="banner-company-name">NITISH TRADERS</h2>
+        <p>TAX INVOICE | GST Compliant | Bihar</p>
+      </div>
+      <div>
+        <span class="company-badge">📋 GST Invoice</span>
+      </div>
+    </div>
+
+    <!-- ── Invoice Details ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📄</div>
+        <h2>Invoice Details</h2>
+      </div>
+      <div class="card-body">
+        <div class="form-grid form-grid-4">
+          <div class="form-group">
+            <label>Invoice No.</label>
+            <input type="text" id="invoice-no" placeholder="NT/2025-26/71">
+          </div>
+          <div class="form-group">
+            <label>Invoice Date</label>
+            <input type="date" id="invoice-date">
+          </div>
+          <div class="form-group">
+            <label>Mode / Terms of Payment</label>
+            <input type="text" id="payment-mode" placeholder="RTGS/NEFT" value="RTGS/NEFT">
+          </div>
+          <div class="form-group">
+            <label>Buyer's Order No.</label>
+            <input type="text" id="buyer-order-no" placeholder="Order No.">
+          </div>
+          <div class="form-group">
+            <label>Buyer's Order Date</label>
+            <input type="date" id="buyer-order-date">
+          </div>
+          <div class="form-group">
+            <label>Dispatch Doc No.</label>
+            <input type="text" id="dispatch-doc" placeholder="Dispatch Doc No.">
+          </div>
+          <div class="form-group">
+            <label>Dispatched Through</label>
+            <input type="text" id="dispatched-through" placeholder="Transport / Vehicle">
+          </div>
+          <div class="form-group">
+            <label>Destination</label>
+            <input type="text" id="destination" placeholder="Destination">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Customer (Consignee) Details ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">👤</div>
+        <h2>Customer / Consignee Details</h2>
+        <span id="cust-count"
+          style="margin-left:10px; background:rgba(108,99,255,0.15); border:1px solid rgba(108,99,255,0.3); border-radius:20px; padding:3px 12px; font-size:12px; color:#a29bfe;">0
+          saved</span>
+      </div>
+      <div class="card-body">
+
+        <!-- Quick-fill bar -->
+        <div
+          style="display:flex; align-items:center; gap:10px; margin-bottom:18px; padding:12px 16px; background:rgba(108,99,255,0.07); border:1px solid rgba(108,99,255,0.2); border-radius:10px; flex-wrap:wrap;">
+          <span style="font-size:12px; color:var(--text-muted); white-space:nowrap;">⚡ Quick Fill:</span>
+          <select id="customer-select"
+            style="flex:1; min-width:200px; background:var(--surface2); border:1px solid var(--border); border-radius:8px; color:var(--text); padding:8px 12px; font-size:13px; cursor:pointer;">
+            <option value="">── Select Saved Customer ──</option>
+          </select>
+          <button id="btn-delete-customer" class="btn btn-secondary"
+            style="padding:8px 14px; font-size:12px; color:#ff4d6d; border-color:rgba(255,77,109,0.3); white-space:nowrap;"
+            title="Remove this customer from saved list">🗑️ Remove</button>
+        </div>
+
+        <div class="form-grid form-grid-3">
+          <div class="form-group">
+            <label>Consignee Name (Bill To)</label>
+            <input type="text" id="consignee-name" placeholder="Customer Full Name">
+          </div>
+          <div class="form-group">
+            <label>Billing Address</label>
+            <textarea id="consignee-addr" placeholder="Address, City, State – PIN"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Customer GSTIN/UIN</label>
+            <input type="text" id="consignee-gst" placeholder="GSTIN (optional)" style="text-transform:uppercase;">
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label>Site / Delivery Address (Consignee Site)</label>
+            <textarea id="site-addr" placeholder="Site address (if different from billing address)"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Site GSTIN/UIN</label>
+            <input type="text" id="site-gst" placeholder="GSTIN for site (optional)" style="text-transform:uppercase;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ── Items Table ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📦</div>
+        <h2>Items / Goods</h2>
+        <div style="margin-left:auto; display:flex; align-items:center; gap:12px;">
+          <span class="gst-row">
+            <label style="font-size:12px;color:var(--text-muted);margin-right:6px;">Total GST Rate:</label>
+            <select id="gst-rate" class="gst-rate-select">
+              <option value="0">0% (Exempt)</option>
+              <option value="5">5% (CGST 2.5% + SGST 2.5%)</option>
+              <option value="12">12% (CGST 6% + SGST 6%)</option>
+              <option value="18" selected>18% (CGST 9% + SGST 9%)</option>
+              <option value="28">28% (CGST 14% + SGST 14%)</option>
+            </select>
+          </span>
+          <button class="btn btn-secondary" id="btn-add-row">+ Add Item</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="items-and-totals">
+          <!-- Items Table -->
+          <div class="items-table-area">
+            <div class="items-table-wrap">
+              <table class="items-form-table">
+                <thead>
+                  <tr>
+                    <th style="width:36px;">#</th>
+                    <th style="text-align:left;">Description of Goods</th>
+                    <th style="width:100px;">HSN/SAC</th>
+                    <th style="width:70px;">UOM</th>
+                    <th style="width:80px;">Quantity</th>
+                    <th style="width:90px;">Rate (₹)</th>
+                    <th style="width:110px;">Amount (₹)</th>
+                    <th style="width:40px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="items-tbody">
+                  <!-- Rows added dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Totals Panel -->
+          <div class="totals-area">
+            <div class="totals-panel">
+              <div class="total-line">
+                <span class="t-label">Subtotal</span>
+                <span class="t-value" id="subtotal">0.00</span>
+              </div>
+              <div class="total-line">
+                <span class="t-label" id="cgst-label">CGST @ 9%</span>
+                <span class="t-value" id="cgst-amount">0.00</span>
+              </div>
+              <div class="total-line">
+                <span class="t-label" id="sgst-label">SGST @ 9%</span>
+                <span class="t-value" id="sgst-amount">0.00</span>
+              </div>
+              <div class="total-line grand">
+                <span class="t-label">Grand Total</span>
+                <span class="t-value">₹ <span id="grand-total">0.00</span></span>
+              </div>
+              <div class="amount-words-display" id="amount-words">
+                Zero Only
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden Tax Summary (for reference in print) -->
+        <div style="display:none;">
+          <table id="tax-summary-table">
+            <tbody>
+              <tr>
+                <td id="tax-taxable"></td>
+                <td id="tax-cgst-rate"></td>
+                <td id="tax-cgst-amt"></td>
+                <td id="tax-sgst-rate"></td>
+                <td id="tax-sgst-amt"></td>
+                <td id="tax-total-amt"></td>
+              </tr>
+              <tr>
+                <td id="tax-total-taxable"></td>
+                <td></td>
+                <td id="tax-total-cgst-amt"></td>
+                <td></td>
+                <td id="tax-total-sgst-amt"></td>
+                <td id="tax-grand-total"></td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="tax-amount-words"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── CSV Database Panel ── -->
+    <div class="card"
+      style="background: linear-gradient(135deg, rgba(0,212,170,0.06), rgba(108,99,255,0.06)); border-color: rgba(0,212,170,0.25);">
+      <div class="card-header" style="background:transparent;">
+        <div class="card-icon" style="background: linear-gradient(135deg,#00d4aa,#00b894);">📊</div>
+        <h2>CSV Database</h2>
+        <span id="csv-invoice-count"
+          style="margin-left:10px; background:rgba(0,212,170,0.15); border:1px solid rgba(0,212,170,0.3); border-radius:20px; padding:3px 12px; font-size:12px; color:var(--accent2);">0
+          rows saved</span>
+        <div style="margin-left:auto; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-success" id="btn-export-csv" style="padding:9px 18px; font-size:13px;">
+            ⬇️ Export to Excel (.csv)
+          </button>
+          <button class="btn btn-secondary" id="btn-clear-csv"
+            style="padding:9px 14px; font-size:13px; color:#ff4d6d; border-color:rgba(255,77,109,0.3);">
+            🗑️ Clear Records
+          </button>
+        </div>
+      </div>
+      <div class="card-body" style="padding:14px 22px;">
+        <div style="font-size:12px; color:var(--text-muted); line-height:1.8;">
+          💡 <strong style="color:var(--text);">How it works:</strong>
+          Every invoice you generate is <strong style="color:var(--accent2);">automatically saved</strong> here.
+          Click <em>Export to Excel</em> anytime to download all invoices as a <code>.csv</code> file — open it directly
+          in Excel or Google Sheets.
+          Records are stored in your browser and persist across sessions.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Generate Button ── -->
+    <div class="action-bar">
+      <button class="btn btn-secondary"
+        onclick="document.getElementById('invoice-date').value=new Date().toISOString().split('T')[0];">📅 Reset
+        Date</button>
+      <button class="btn btn-primary" onclick="window.location.reload();">🔄 New Invoice</button>
+      <button class="btn btn-success" id="btn-generate-bottom">🖨️ Generate &amp; Print Invoice</button>
+    </div>
+
+  </main>
+
+  <!-- ─── Settings Modal ──────────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙️ Company Settings</h2>
+        <button class="btn btn-secondary btn-icon" id="btn-close-settings">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid form-grid-2">
+          <div class="form-group" style="grid-column:1/-1;">
+            <label>Company Name</label>
+            <input type="text" id="set-name" placeholder="Company Name">
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label>Company Address</label>
+            <textarea id="set-address" placeholder="Full Address"></textarea>
+          </div>
+          <div class="form-group">
+            <label>GSTIN/UIN</label>
+            <input type="text" id="set-gstin" placeholder="GSTIN">
+          </div>
+          <div class="form-group">
+            <label>State</label>
+            <input type="text" id="set-state" placeholder="State Name">
+          </div>
+          <div class="form-group">
+            <label>State Code</label>
+            <input type="text" id="set-state-code" placeholder="e.g. 10">
+          </div>
+          <div class="form-group">
+            <label>Company PAN</label>
+            <input type="text" id="set-pan" placeholder="PAN Number">
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <div class="divider"></div>
+            <label style="color:var(--accent2);">🏦 Bank Details</label>
+          </div>
+          <div class="form-group">
+            <label>Bank Name</label>
+            <input type="text" id="set-bank" placeholder="Bank Name">
+          </div>
+          <div class="form-group">
+            <label>Account No.</label>
+            <input type="text" id="set-account" placeholder="Account Number">
+          </div>
+          <div class="form-group">
+            <label>Branch</label>
+            <input type="text" id="set-branch" placeholder="Branch Name">
+          </div>
+          <div class="form-group">
+            <label>IFSC Code</label>
+            <input type="text" id="set-ifsc" placeholder="IFSC Code">
+          </div>
+          <div class="form-group">
+            <label>Jurisdiction (for disputes)</label>
+            <input type="text" id="set-jurisdiction" placeholder="e.g. Nalanda">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-close-settings-footer"
+          onclick="document.getElementById('settings-modal').classList.remove('open')">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-settings">💾 Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Wire bottom generate button too
+    document.getElementById("btn-generate-bottom").addEventListener("click", generateInvoice);
+    // Update company banner on save
+    const origSave = saveSettings;
+    window.saveSettings = function () {
+      origSave();
+      document.getElementById("banner-company-name").textContent = COMPANY.name;
+    };
+  </script>
+</body>
+
+</html>
